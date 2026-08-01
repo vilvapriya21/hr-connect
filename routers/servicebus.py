@@ -1,6 +1,7 @@
 from typing import Any, Literal
 
 from fastapi import APIRouter, HTTPException, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 
@@ -101,7 +102,7 @@ async def send_queue_message(queue_name: str, payload: SendMessageRequest) -> di
         HTTPException: When the queue is unknown or the send operation fails.
     """
     _validate_queue(queue_name)
-    servicebus_service.send_to_queue(queue_name, payload.body)
+    await run_in_threadpool(servicebus_service.send_to_queue, queue_name, payload.body)
     return {"status": f"Message sent to queue '{queue_name}'"}
 
 
@@ -121,7 +122,8 @@ async def receive_queue_messages(queue_name: str, mode: Literal["one", "all"] = 
     """
     _validate_queue(queue_name)
     max_count = ONE_MESSAGE if mode == "one" else ALL_MESSAGES
-    return {"messages": servicebus_service.receive_from_queue(queue_name, max_count)}
+    messages = await run_in_threadpool(servicebus_service.receive_from_queue, queue_name, max_count)
+    return {"messages": messages}
 
 
 @router.post("/api/queues/{queue_name}/peek")
@@ -140,7 +142,8 @@ async def peek_queue_messages(queue_name: str, mode: Literal["one", "all"] = "on
     """
     _validate_queue(queue_name)
     max_count = ONE_MESSAGE if mode == "one" else ALL_MESSAGES
-    return {"messages": servicebus_service.peek_from_queue(queue_name, max_count)}
+    messages = await run_in_threadpool(servicebus_service.peek_from_queue, queue_name, max_count)
+    return {"messages": messages}
 
 
 @router.post("/api/topics/{topic_name}/send")
@@ -158,7 +161,7 @@ async def send_topic_message(topic_name: str, payload: SendMessageRequest) -> di
         HTTPException: When the topic is unknown or the send operation fails.
     """
     _validate_topic(topic_name)
-    servicebus_service.send_to_topic(topic_name, payload.body)
+    await run_in_threadpool(servicebus_service.send_to_topic, topic_name, payload.body)
     return {"status": f"Message sent to topic '{topic_name}'"}
 
 
@@ -181,7 +184,9 @@ async def receive_subscription_messages(
     """
     _validate_subscription(topic_name, subscription_name)
     max_count = ONE_MESSAGE if mode == "one" else ALL_MESSAGES
-    messages = servicebus_service.receive_from_subscription(topic_name, subscription_name, max_count)
+    messages = await run_in_threadpool(
+        servicebus_service.receive_from_subscription, topic_name, subscription_name, max_count
+    )
     return {"messages": messages}
 
 
@@ -204,5 +209,7 @@ async def peek_subscription_messages(
     """
     _validate_subscription(topic_name, subscription_name)
     max_count = ONE_MESSAGE if mode == "one" else ALL_MESSAGES
-    messages = servicebus_service.peek_from_subscription(topic_name, subscription_name, max_count)
+    messages = await run_in_threadpool(
+        servicebus_service.peek_from_subscription, topic_name, subscription_name, max_count
+    )
     return {"messages": messages}
