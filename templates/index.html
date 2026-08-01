@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h2 mb-4">HR Connect &middot; Messaging Console</h1>
+
+<ul class="nav nav-tabs mb-4" id="mainTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="queue-tab" data-bs-toggle="tab" data-bs-target="#queue-pane" type="button" role="tab">Queue Operations</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="topic-tab" data-bs-toggle="tab" data-bs-target="#topic-pane" type="button" role="tab">Topic Operations</button>
+    </li>
+</ul>
+
+<div class="tab-content" id="mainTabsContent">
+
+<!-- ============ QUEUE PANE ============ -->
+<div class="tab-pane fade show active" id="queue-pane" role="tabpanel">
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card op-card">
+                <div class="card-body p-4">
+                    <h2 class="h5 mb-3">Send Message</h2>
+                    <div class="mb-3">
+                        <label class="form-label" for="queue-send-select">Queue</label>
+                        <select class="form-select entity-select" id="queue-send-select" data-config-target="queue-send-fields"></select>
+                    </div>
+                    <div id="queue-send-fields" class="dynamic-fields"></div>
+                    <button class="btn btn-primary w-100 mt-2" id="queue-send-btn" type="button">Send Message</button>
+                    <div id="queue-send-status" class="form-text mt-2"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card op-card">
+                <div class="card-body p-4">
+                    <h2 class="h5 mb-3">Receive / Peek</h2>
+                    <div class="mb-3">
+                        <label class="form-label" for="queue-rp-select">Queue</label>
+                        <select class="form-select entity-select" id="queue-rp-select"></select>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-outline-primary flex-fill" id="queue-receive-one-btn" type="button">Receive One</button>
+                        <button class="btn btn-outline-primary flex-fill" id="queue-receive-all-btn" type="button">Receive All</button>
+                        <button class="btn btn-outline-secondary flex-fill" id="queue-peek-one-btn" type="button">Peek One</button>
+                        <button class="btn btn-outline-secondary flex-fill" id="queue-peek-all-btn" type="button">Peek All</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="mt-4">
+        <h2 class="h5 mb-3">Messages</h2>
+        <div id="queue-results" class="results-panel"><p class="text-muted mb-0">No messages retrieved yet.</p></div>
+    </div>
+</div>
+
+<!-- ============ TOPIC PANE ============ -->
+<div class="tab-pane fade" id="topic-pane" role="tabpanel">
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card op-card">
+                <div class="card-body p-4">
+                    <h2 class="h5 mb-3">Send Message</h2>
+                    <div class="mb-3">
+                        <label class="form-label" for="topic-send-select">Topic</label>
+                        <select class="form-select entity-select" id="topic-send-select" data-config-target="topic-send-fields"></select>
+                    </div>
+                    <div id="topic-send-fields" class="dynamic-fields"></div>
+                    <button class="btn btn-primary w-100 mt-2" id="topic-send-btn" type="button">Send Message</button>
+                    <div id="topic-send-status" class="form-text mt-2"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card op-card">
+                <div class="card-body p-4">
+                    <h2 class="h5 mb-3">Receive / Peek</h2>
+                    <div class="mb-3">
+                        <label class="form-label" for="topic-rp-select">Topic</label>
+                        <select class="form-select entity-select" id="topic-rp-select"></select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="topic-rp-sub-select">Subscription</label>
+                        <select class="form-select" id="topic-rp-sub-select"></select>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-outline-primary flex-fill" id="topic-receive-one-btn" type="button">Receive One</button>
+                        <button class="btn btn-outline-primary flex-fill" id="topic-receive-all-btn" type="button">Receive All</button>
+                        <button class="btn btn-outline-secondary flex-fill" id="topic-peek-one-btn" type="button">Peek One</button>
+                        <button class="btn btn-outline-secondary flex-fill" id="topic-peek-all-btn" type="button">Peek All</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="mt-4">
+        <h2 class="h5 mb-3">Messages</h2>
+        <div id="topic-results" class="results-panel"><p class="text-muted mb-0">No messages retrieved yet.</p></div>
+    </div>
+</div>
+
+</div>
+{% endblock %}
